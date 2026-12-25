@@ -20,6 +20,7 @@ if(TERRACUBE_SANITIZE)
 endif()
 
 add_library(terracube_core STATIC
+  src/analysis.cpp
   src/file_facts.cpp
   src/hash.cpp
   src/json.cpp
