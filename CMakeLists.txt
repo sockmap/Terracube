@@ -26,6 +26,7 @@ add_library(terracube_core STATIC
   src/file_facts.cpp
   src/hash.cpp
   src/json.cpp
+  src/json_sections.cpp
   src/model.cpp
   src/output_file.cpp
   src/scanner.cpp
