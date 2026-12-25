@@ -25,3 +25,13 @@ target_link_libraries(terracube_tests PRIVATE terracube_core cldapi)
 get_filename_component(COMPILER_DIR ${CMAKE_CXX_COMPILER} DIRECTORY)
 add_test(NAME unit COMMAND terracube_tests)
 set_tests_properties(unit PROPERTIES ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:${COMPILER_DIR}")
+
+find_package(Python3 3.13 REQUIRED COMPONENTS Interpreter)
+foreach(suite tree)
+  add_test(NAME integration_${suite}
+    COMMAND Python3::Interpreter -B -m unittest -v test_${suite}
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/integration)
+  set_tests_properties(integration_${suite} PROPERTIES
+    ENVIRONMENT "TERRACUBE_EXE=$<TARGET_FILE:terracube>"
+    ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:${COMPILER_DIR}")
+endforeach()
