@@ -9,6 +9,7 @@ FetchContent_MakeAvailable(doctest)
 add_executable(terracube_tests
   unit/main.cpp
   unit/analysis_test.cpp
+  unit/arguments_test.cpp
   unit/cloud_test.cpp
   unit/compare_test.cpp
   unit/duplicates_test.cpp
