@@ -9,6 +9,7 @@ FetchContent_MakeAvailable(doctest)
 add_executable(terracube_tests
   unit/main.cpp
   unit/analysis_test.cpp
+  unit/cloud_test.cpp
   unit/duplicates_test.cpp
   unit/scanner_test.cpp
   unit/snapshot_test.cpp
@@ -16,7 +17,7 @@ add_executable(terracube_tests
   unit/text_test.cpp)
 target_include_directories(terracube_tests SYSTEM PRIVATE ${doctest_SOURCE_DIR})
 target_compile_options(terracube_tests PRIVATE /external:W0)
-target_link_libraries(terracube_tests PRIVATE terracube_core)
+target_link_libraries(terracube_tests PRIVATE terracube_core cldapi)
 
 get_filename_component(COMPILER_DIR ${CMAKE_CXX_COMPILER} DIRECTORY)
 add_test(NAME unit COMMAND terracube_tests)
