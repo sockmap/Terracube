@@ -21,6 +21,7 @@ endif()
 
 add_library(terracube_core STATIC
   src/analysis.cpp
+  src/arguments.cpp
   src/compare.cpp
   src/duplicates.cpp
   src/file_facts.cpp
