@@ -26,6 +26,7 @@ add_library(terracube_core STATIC
   src/model.cpp
   src/output_file.cpp
   src/scanner.cpp
+  src/snapshot.cpp
   src/text.cpp
   src/windows_api.cpp)
 target_include_directories(terracube_core PUBLIC src)
