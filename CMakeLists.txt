@@ -22,6 +22,7 @@ endif()
 add_library(terracube_core STATIC
   src/hash.cpp
   src/model.cpp
+  src/output_file.cpp
   src/text.cpp
   src/windows_api.cpp)
 target_include_directories(terracube_core PUBLIC src)
