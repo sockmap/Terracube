@@ -20,10 +20,12 @@ if(TERRACUBE_SANITIZE)
 endif()
 
 add_library(terracube_core STATIC
+  src/file_facts.cpp
   src/hash.cpp
   src/json.cpp
   src/model.cpp
   src/output_file.cpp
+  src/scanner.cpp
   src/text.cpp
   src/windows_api.cpp)
 target_include_directories(terracube_core PUBLIC src)
