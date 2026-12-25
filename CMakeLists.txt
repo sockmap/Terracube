@@ -21,8 +21,10 @@ endif()
 
 add_library(terracube_core STATIC
   src/analysis.cpp
+  src/application.cpp
   src/arguments.cpp
   src/compare.cpp
+  src/console.cpp
   src/duplicates.cpp
   src/file_facts.cpp
   src/hash.cpp
@@ -41,6 +43,10 @@ target_compile_definitions(terracube_core
   PRIVATE TERRACUBE_VERSION="${PROJECT_VERSION}")
 target_compile_options(terracube_core PUBLIC /W4 /WX /permissive- /sdl /guard:cf /MP3)
 target_link_libraries(terracube_core PUBLIC bcrypt)
+
+add_executable(terracube src/main.cpp src/terracube.manifest)
+target_link_libraries(terracube PRIVATE terracube_core)
+target_link_options(terracube PRIVATE /guard:cf)
 
 if(BUILD_TESTING)
   add_subdirectory(tests)
