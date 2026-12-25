@@ -8,6 +8,8 @@ FetchContent_MakeAvailable(doctest)
 
 add_executable(terracube_tests
   unit/main.cpp
+  unit/scanner_test.cpp
+  unit/temporary_tree.cpp
   unit/text_test.cpp)
 target_include_directories(terracube_tests SYSTEM PRIVATE ${doctest_SOURCE_DIR})
 target_compile_options(terracube_tests PRIVATE /external:W0)
