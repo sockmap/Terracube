@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Terracube">
+  <path fill="#d98f5c" d="M48 6 88 28 48 50 8 28Z"/>
+  <path fill="#a53c17" d="M8 33 46 54V92L8 70Z"/>
+  <path fill="#491a08" d="M88 33 50 54V92L88 70Z"/>
+  <g fill="none" stroke="#f1e4c6" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M48 14 73 28 48 42 23 28Z"/>
+    <path d="M48 21 60 28 48 35 36 28Z"/>
+    <path d="M8 46c13 1 23 13 38 18M8 58c13 2 24 12 38 17"/>
+    <path d="M88 44c-12 6-23 11-38 21M88 58c-12 4-25 11-38 19"/>
+  </g>
+</svg>
