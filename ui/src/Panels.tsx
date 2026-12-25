@@ -118,7 +118,7 @@ export function Types({ data }: { data: ReportData }) {
   const groups = data.types.groups.filter((group) => group.files > 0).sort((a, b) => b.diskSize - a.diskSize);
   const { items, total } = data.types.extensions;
   return (
-    <div className="grid gap-8">
+    <div className="grid grid-cols-1 gap-8">
       <Bars
         total={data.summary.diskSize}
         rows={groups.map((group) => ({
@@ -177,7 +177,7 @@ export function Duplicates({ duplicates }: { duplicates: NonNullable<ReportData[
     return <p>No identical files of {formatBytes(duplicates.minimumSize)} or more.</p>;
   }
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <p className="text-lg">
         {formatBytes(duplicates.reclaimable)} sits in extra copies, in {formatCount(groups.total)} sets of identical files.
       </p>
@@ -204,7 +204,7 @@ function Changes({ title, changes, total }: { title: string; changes: Change[]; 
   return (
     <section>
       <Table
-        headings={[title, "Before", "After", "Change"]}
+        headings={[title, "Change", "Before", "After"]}
         rows={changes.map((change) => [
           <>
             {change.path}
@@ -217,9 +217,9 @@ function Changes({ title, changes, total }: { title: string; changes: Change[]; 
               }}
             />
           </>,
+          formatChange(change.diskDelta),
           formatBytes(change.diskBefore),
           formatBytes(change.diskAfter),
-          formatChange(change.diskDelta),
         ])}
       />
       <Shown total={total} shown={changes.length} />
@@ -229,7 +229,7 @@ function Changes({ title, changes, total }: { title: string; changes: Change[]; 
 
 export function Growth({ comparison }: { comparison: NonNullable<ReportData["comparison"]> }) {
   return (
-    <div className="grid gap-8">
+    <div className="grid grid-cols-1 gap-8">
       <p className="text-lg">
         {formatChange(comparison.diskDelta)} on disk from {comparison.scannedBefore.slice(0, 10)} to{" "}
         {comparison.scannedAfter.slice(0, 10)}.{" "}
