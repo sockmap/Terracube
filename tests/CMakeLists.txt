@@ -12,6 +12,7 @@ add_executable(terracube_tests
   unit/cloud_test.cpp
   unit/compare_test.cpp
   unit/duplicates_test.cpp
+  unit/report_test.cpp
   unit/scanner_test.cpp
   unit/snapshot_test.cpp
   unit/temporary_tree.cpp
