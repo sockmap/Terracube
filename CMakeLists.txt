@@ -32,3 +32,7 @@ target_compile_definitions(terracube_core
   PRIVATE TERRACUBE_VERSION="${PROJECT_VERSION}")
 target_compile_options(terracube_core PUBLIC /W4 /WX /permissive- /sdl /guard:cf /MP3)
 target_link_libraries(terracube_core PUBLIC bcrypt)
+
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()
