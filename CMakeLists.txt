@@ -16,7 +16,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 add_compile_options($<$<COMPILE_LANGUAGE:CXX>:/utf-8> $<$<COMPILE_LANGUAGE:CXX>:/EHsc>)
 if(TERRACUBE_SANITIZE)
   add_compile_options($<$<COMPILE_LANGUAGE:CXX>:/fsanitize=address> $<$<COMPILE_LANGUAGE:CXX>:/Zi>)
-  add_link_options(/INCREMENTAL:NO /DEBUG)
+  add_link_options(/INCREMENTAL:NO /DEBUG /OPT:REF)
 endif()
 
 add_library(terracube_core STATIC
