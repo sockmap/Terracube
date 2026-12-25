@@ -47,8 +47,8 @@ TEST_CASE("names cannot close the script element that carries them") {
     const ScanResult scan = nestedScan();
     const std::string data = buildReportData({scan}, {});
     CHECK_FALSE(contains(data, "</script"));
-    const std::string page = fillTemplate("<script id=\"terracube-data\">null</script>", data);
-    CHECK(page == "<script id=\"terracube-data\">" + data + "</script>");
+    const std::string page = fillTemplate("<script id=\"terracube-data\" type=\"application/json\">null</script>", data);
+    CHECK(page == "<script id=\"terracube-data\" type=\"application/json\">" + data + "</script>");
 }
 
 TEST_CASE("a template without a data slot is refused") {

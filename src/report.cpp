@@ -11,7 +11,7 @@ namespace terracube {
 
 namespace {
 
-constexpr std::string_view dataSlot = "id=\"terracube-data\">null<";
+constexpr std::string_view dataSlot = "id=\"terracube-data\" type=\"application/json\">null<";
 constexpr std::string_view emptyValue = "null<";
 constexpr int templateResource = 101;
 

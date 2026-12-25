@@ -44,7 +44,15 @@ target_compile_definitions(terracube_core
 target_compile_options(terracube_core PUBLIC /W4 /WX /permissive- /sdl /guard:cf /MP3)
 target_link_libraries(terracube_core PUBLIC bcrypt)
 
-add_executable(terracube src/main.cpp src/terracube.manifest)
+include(cmake/ReportPage.cmake)
+
+add_executable(terracube
+  src/main.cpp
+  src/terracube.manifest
+  ${CMAKE_CURRENT_BINARY_DIR}/report_page.rc)
+set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/report_page.rc
+  PROPERTIES OBJECT_DEPENDS ${TERRACUBE_REPORT_PAGE})
+add_dependencies(terracube terracube_report_page)
 target_link_libraries(terracube PRIVATE terracube_core)
 target_link_options(terracube PRIVATE /guard:cf)
 
