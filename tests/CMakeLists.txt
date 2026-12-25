@@ -27,7 +27,7 @@ add_test(NAME unit COMMAND terracube_tests)
 set_tests_properties(unit PROPERTIES ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:${COMPILER_DIR}")
 
 find_package(Python3 3.13 REQUIRED COMPONENTS Interpreter)
-foreach(suite tree)
+foreach(suite tree special)
   add_test(NAME integration_${suite}
     COMMAND Python3::Interpreter -B -m unittest -v test_${suite}
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/integration)
