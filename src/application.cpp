@@ -199,7 +199,8 @@ std::string renderIssues(const std::vector<Issue>& issues, std::size_t top) {
 }
 
 std::string renderDuplicates(const ScanResult& scan, const DuplicateReport& report, std::size_t top) {
-    std::string text = "\n  " + formatCount(report.groups.size()) + " sets of identical files, " +
+    std::string text = "\n  " + formatCount(report.groups.size()) +
+                       (report.groups.size() == 1 ? " set" : " sets") + " of identical files, " +
                        formatBytes(report.reclaimable) + " in extra copies\n  " + formatCount(report.sameSizeFiles) +
                        " files shared a size, " + formatBytes(report.bytesRead) + " read to compare them\n";
     if (report.cloudFilesSkipped > 0) {

@@ -79,4 +79,4 @@ class CommandLine(TreeTest):
         groups = terracube_json("duplicates", self.root, "--top", "0")["duplicates"]["groups"]["items"]
         found = {group["sha256"]: set(group["paths"]) for group in groups}
         self.assertEqual(found, {digest: paths for digest, paths in expected.items() if len(paths) > 1})
-        self.assertIn("sets of identical files", terracube("duplicates", self.root))
+        self.assertIn("of identical files", terracube("duplicates", self.root))
