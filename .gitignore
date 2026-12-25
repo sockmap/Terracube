@@ -1,0 +1,11 @@
+build/
+node_modules/
+ui/dist/
+ui/e2e/output/
+.venv/
+__pycache__/
+*.pyc
+*.tcube
+/*.html
+.vs/
+CMakeUserPresets.json
